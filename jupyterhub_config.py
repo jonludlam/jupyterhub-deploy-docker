@@ -157,8 +157,8 @@ c.JupyterHub.hub_connect_ip = 'jupyterhub'
 
 # Authenticate users with Raven
 c.JupyterHub.authenticator_class = RavenAuthenticator
-c.RavenAuthenticator.description = "FoCS JupyterHub"
-c.RavenAuthenticator.long_description = "Welcome to the Foundations of Computer Science Jupyterhub server. This is a resource for students taking the 1A Computer Science course 'Foundations of Computer Science' and is not intended as a general purpose JupyterHub Server."
+c.RavenAuthenticator.description = "Computer Laboratory JupyterHub"
+c.RavenAuthenticator.long_description = "Welcome to the Computer Laboratory Jupyterhub server. This is a resource for students taking the courses taught by the University of Cambridge Computer Laboratory provided for specific courses and is not intended as a general purpose server."
 c.RavenAuthenticator.login_logo="/opt/conda/lib/python3.6/site-packages/raven_auth/files/origami-camel.png"
 c.RavenAuthenticator.ssl=True
 
