@@ -31,7 +31,6 @@ RUN git clone git://github.com/ocaml/opam-repository /home/student/opam-reposito
 RUN opam init -k git --disable-sandboxing -a /home/student/opam-repository --bare && opam switch create 4.10 ocaml-base-compiler.4.10.0 && opam switch 4.10
 RUN opam install -y depext
 
-ARG JUPYTERHUB_VERSION=1.0.0
 ENV OPAM_SWITCH_PREFIX='/home/student/.opam/4.10' \
     CAML_LD_LIBRARY_PATH='/home/student/.opam/4.10/lib/stublibs:/home/student/.opam/4.10/lib/ocaml/stublibs:/home/student/.opam/4.10/lib/ocaml' \
   OCAML_TOPLEVEL_PATH='/home/student/.opam/4.10/lib/toplevel' \
@@ -39,13 +38,11 @@ ENV OPAM_SWITCH_PREFIX='/home/student/.opam/4.10' \
   PATH='/home/student/.opam/4.10/bin:/home/student/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'
 
 USER root
-RUN apt-get install -y python3-pip vim debianutils libgmp-dev libzmq3-dev m4 perl pkg-config zlib1g-dev pandoc texlive-xetex graphviz imagemagick libpq-dev
+RUN apt-get install -y python3-pip vim debianutils libgmp-dev libzmq3-dev m4 perl pkg-config zlib1g-dev pandoc texlive-xetex graphviz imagemagick libpq-dev libffi-dev
 
 USER student
-RUN pip3 install --no-cache jupyterhub==$JUPYTERHUB_VERSION notebook jupyter_contrib_nbextensions jupyter_nbextensions_configurator RISE nbgrader psycopg2 nbconvert
-RUN pip3 install git+https://github.com/jonludlam/nbgrader.git@ocaml-autograder-fixes2
+RUN pip3 install --no-cache psycopg2==2.8.6 jsonschema==3.2.0 jupyter_client==6.1.7 jupyterhub==1.0.0 notebook==6.1.4 jupyter_contrib_nbextensions==0.5.1 jupyter_nbextensions_configurator==0.4.1 nbgrader==0.6.1 nbconvert==5.6.1 RISE==5.6.1 git+https://github.com/jonludlam/nbgrader.git@ocaml-autograder-fixes2
 RUN opam install -y merlin bos ocamlformat
-#ENTRYPOINT []
 RUN sh -c 'jupyter contrib nbextension install --user'
 RUN sh -c 'jupyter-nbextension install rise --py --user'
 RUN sh -c 'jupyter-nbextension enable rise --py --user'
@@ -74,24 +71,23 @@ RUN apt-get -y install wget checkinstall
 RUN apt-get -y install libreadline-gplv2-dev libncursesw5-dev libssl-dev \
     libsqlite3-dev tk-dev libgdbm-dev libc6-dev libbz2-dev libffi-dev lzma liblzma-dev
 WORKDIR /tmp
-RUN wget --quiet https://www.python.org/ftp/python/3.9.0/Python-3.9.0.tgz
-RUN tar xf Python-3.9.0.tgz
-WORKDIR /tmp/Python-3.9.0
+RUN wget --quiet https://www.python.org/ftp/python/3.9.9/Python-3.9.9.tgz
+RUN tar xf Python-3.9.9.tgz
+WORKDIR /tmp/Python-3.9.9
 RUN ./configure --enable-optimizations && make altinstall
 WORKDIR /
-RUN rm /tmp/Python-3.9.0.tgz
-RUN rm -r /tmp/Python-3.9.0/
+RUN rm /tmp/Python-3.9.9.tgz
+RUN rm -r /tmp/Python-3.9.9/
 RUN python3.9 -m pip install --no-cache --upgrade pip
 USER student
 RUN python3.9 -m pip install --no-cache ipykernel
 RUN python3.9 -m ipykernel install --user --name 'python3.9'
 RUN python3.9 -m pip install --no-cache numpy scipy pandas matplotlib ucamcl
-RUN python3 -m pip install --no-cache numpy scipy pandas matplotlib ucamcl
+
 USER root
-
-
 ENV OCAML_JUPYTER_LOG debug
 ENTRYPOINT []
 CMD /home/student/.local/bin/start-single.sh
+
 
 
