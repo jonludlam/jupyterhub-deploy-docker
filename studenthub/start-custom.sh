@@ -9,7 +9,14 @@ userdel student
 
 # Home dir has been mounted by jupyterhub as a docker volume
 shopt -s dotglob
-for i in /home/student/*; do ln -sf $i /home/${NB_USER}; done
+
+for i in /home/student/*; do
+    if [[ "$i" = "/home/student/.ipython" ]]; then
+	echo "Skipping" $i
+    else
+	ln -sf $i /home/${NB_USER}
+    fi
+done
 shopt -u dotglob
 
 NB_UID=40000
