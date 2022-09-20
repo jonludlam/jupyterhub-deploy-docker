@@ -1,13 +1,11 @@
-FROM debian:9
+FROM debian:10
 
 RUN apt-get -y update
 RUN DEBIAN_FRONTEND=noninteractive apt-get -y upgrade
-RUN DEBIAN_FRONTEND=noninteractive apt-get -y install build-essential curl git libcap-dev sudo
+RUN DEBIAN_FRONTEND=noninteractive apt-get -y install build-essential curl git libcap-dev sudo opam
 RUN git config --global user.email nobody@nowhere.com
 RUN git config --global user.name Nobody
 
-RUN git clone -b 2.0 git://github.com/ocaml/opam /tmp/opam
-RUN cd /tmp/opam && make cold && mkdir -p /usr/local/bin && cp /tmp/opam/opam /usr/local/bin/opam && chmod a+x /usr/local/bin/opam && rm -rf /tmp/opam
 RUN ln -fs /usr/share/zoneinfo/Europe/London /etc/localtime
 RUN echo 'Acquire::Retries "5";' > /etc/apt/apt.conf.d/mirror-retry 
 RUN DEBIAN_FRONTEND=noninteractive apt-get -y install rsync unzip nano libcap-dev libx11-dev m4
@@ -27,21 +25,24 @@ RUN echo 'required-tools: []' >> ~/.opamrc
 RUN git config --global user.email nobody@nowhere.com
 RUN git config --global user.name Nobody
 
-RUN git clone git://github.com/ocaml/opam-repository /home/instructor/opam-repository
-RUN opam init -k git --disable-sandboxing -a /home/instructor/opam-repository --bare && opam switch create 4.10 ocaml-base-compiler.4.10.0 && opam switch 4.10
+RUN git clone https://github.com/ocaml/opam-repository.git /home/instructor/opam-repository
+RUN opam init -k git --disable-sandboxing -a /home/instructor/opam-repository --bare && opam switch create 4.14 ocaml-base-compiler.4.14.0 && opam switch 4.14
 RUN opam install -y depext
 
-ARG JUPYTERHUB_VERSION=1.0.0
-ENV OPAM_SWITCH_PREFIX='/home/instructor/.opam/4.10' \
-    CAML_LD_LIBRARY_PATH='/home/instructor/.opam/4.10/lib/stublibs:/home/instructor/.opam/4.10/lib/ocaml/stublibs:/home/instructor/.opam/4.10/lib/ocaml' \
-  OCAML_TOPLEVEL_PATH='/home/instructor/.opam/4.10/lib/toplevel' \
-  MANPATH=':/home/instructor/.opam/4.10/man' \
-  PATH='/home/instructor/.opam/4.10/bin:/home/instructor/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'
+ENV OPAM_SWITCH_PREFIX='/home/instructor/.opam/4.14' \
+    CAML_LD_LIBRARY_PATH='/home/instructor/.opam/4.14/lib/stublibs:/home/instructor/.opam/4.14/lib/ocaml/stublibs:/home/instructor/.opam/4.14/lib/ocaml' \
+  OCAML_TOPLEVEL_PATH='/home/instructor/.opam/4.14/lib/toplevel' \
+  MANPATH=':/home/instructor/.opam/4.14/man' \
+  PATH='/home/instructor/.opam/4.14/bin:/home/instructor/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'
 
 USER root
 RUN apt-get install -y python3-pip vim debianutils libgmp-dev libzmq3-dev m4 perl pkg-config zlib1g-dev pandoc texlive-xetex graphviz imagemagick libpq-dev
 
+ARG JUPYTERHUB_VERSION=2.3.1
+RUN curl https://sh.rustup.rs -sSf | bash -s -- -y
+
 USER instructor
+RUN pip3 install --upgrade pip
 RUN pip3 install --no-cache jupyterhub==$JUPYTERHUB_VERSION notebook jupyter_contrib_nbextensions jupyter_nbextensions_configurator RISE nbgrader psycopg2 nbconvert
 RUN pip3 install git+https://github.com/jonludlam/nbgrader.git@ocaml-autograder-fixes2
 RUN opam install -y merlin bos ocamlformat
@@ -50,7 +51,7 @@ RUN sh -c 'jupyter contrib nbextension install --user'
 RUN sh -c 'jupyter-nbextension install rise --py --user'
 RUN sh -c 'jupyter-nbextension enable rise --py --user'
 RUN sh -c 'jupyter nbextension install nbgrader --py --user'
-RUN opam pin add -y jupyter -k git https://github.com/jonludlam/ocaml-jupyter#setsid
+RUN opam install -y jupyter
 RUN git clone https://github.com/jonludlam/focs-support.git
 RUN cd focs-support && dune build && dune install
 RUN rm -rf focs-support
@@ -70,7 +71,7 @@ RUN .local/bin/jupyter kernelspec install --name ocaml-jupyter "$(opam config va
 
 # DJW additions (to support Python 3.9, for IA Scientific Computing)
 USER root
-RUN apt-get -y install wget checkinstall
+RUN apt-get -y install wget
 RUN apt-get -y install libreadline-gplv2-dev libncursesw5-dev libssl-dev \
     libsqlite3-dev tk-dev libgdbm-dev libc6-dev libbz2-dev libffi-dev lzma liblzma-dev
 WORKDIR /tmp
