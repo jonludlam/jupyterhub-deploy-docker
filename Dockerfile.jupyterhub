@@ -11,7 +11,8 @@ RUN pip3 install --no-cache-dir \
         jupyterhub-nativeauthenticator==1.* \
 	jupyterhub-dummyauthenticator \
         git+https://github.com/PyCav/jupyterhub-raven-auth.git \
-        nbgrader
+        nbgrader \
+	psycopg2-binary
 
 # Copy TLS certificate and key
 #RUN mkdir /opt/conda/lib/python3.6/site-packages/raven_auth/files

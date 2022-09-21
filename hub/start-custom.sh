@@ -29,6 +29,7 @@ chown ${INSTRUCTOR_UID}:${INSTRUCTOR_GID} /srv/nbgrader/${COURSE_NAME}
 echo ${NBGRADER_DB_URL} > /srv/nbgrader/${COURSE_NAME}/nbgrader_db.url
 unset NBGRADER_DB_URL
 
+
 # Make exchange directory readable and writable by everyone.
 # Take exchange directory as environment variable later.
 # This should be same volume mounted on each user's docker container.
@@ -41,7 +42,7 @@ chown -R ${NB_USER}:${NB_GROUP} /home/${NB_USER}
 
 export PATH=$PATH:/home/${NB_USER}/.local/bin
 # Import students.
-su $NB_USER -c "env PATH=$PATH nbgrader db student import /tmp/students.csv"
+#su $NB_USER -c "env PATH=$PATH nbgrader db student import /tmp/students.csv"
 
 ################## Enable extensions for instructors #############################
 jupyter nbextension enable nbgrader --user --py

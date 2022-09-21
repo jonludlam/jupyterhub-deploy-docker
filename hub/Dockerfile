@@ -44,7 +44,7 @@ RUN curl https://sh.rustup.rs -sSf | bash -s -- -y
 USER instructor
 RUN pip3 install --upgrade pip
 RUN pip3 install --no-cache jupyterhub==$JUPYTERHUB_VERSION notebook jupyter_contrib_nbextensions jupyter_nbextensions_configurator RISE nbgrader psycopg2 nbconvert
-RUN pip3 install git+https://github.com/jonludlam/nbgrader.git@ocaml-autograder-fixes2
+#RUN pip3 install git+https://github.com/jonludlam/nbgrader.git@ocaml-autograder-fixes2
 RUN opam install -y merlin bos ocamlformat
 #ENTRYPOINT []
 RUN sh -c 'jupyter contrib nbextension install --user'
@@ -70,25 +70,25 @@ RUN ocaml-jupyter-opam-genspec
 RUN .local/bin/jupyter kernelspec install --name ocaml-jupyter "$(opam config var share)/jupyter"
 
 # DJW additions (to support Python 3.9, for IA Scientific Computing)
-USER root
-RUN apt-get -y install wget
-RUN apt-get -y install libreadline-gplv2-dev libncursesw5-dev libssl-dev \
-    libsqlite3-dev tk-dev libgdbm-dev libc6-dev libbz2-dev libffi-dev lzma liblzma-dev
-WORKDIR /tmp
-RUN wget --quiet https://www.python.org/ftp/python/3.9.0/Python-3.9.0.tgz
-RUN tar xf Python-3.9.0.tgz
-WORKDIR /tmp/Python-3.9.0
-RUN ./configure --enable-optimizations && make altinstall
-WORKDIR /
-RUN rm /tmp/Python-3.9.0.tgz
-RUN rm -r /tmp/Python-3.9.0/
-RUN python3.9 -m pip install --no-cache --upgrade pip
-USER instructor
-RUN python3.9 -m pip install --no-cache ipykernel
-RUN python3.9 -m ipykernel install --user --name 'python3.9'
-RUN python3.9 -m pip install --no-cache numpy scipy pandas matplotlib ucamcl
-RUN python3 -m pip install --no-cache numpy scipy pandas matplotlib ucamcl
-USER root
+#USER root
+#RUN apt-get -y install wget
+#RUN apt-get -y install libreadline-gplv2-dev libncursesw5-dev libssl-dev \
+#    libsqlite3-dev tk-dev libgdbm-dev libc6-dev libbz2-dev libffi-dev lzma liblzma-dev
+#WORKDIR /tmp
+#RUN wget --quiet https://www.python.org/ftp/python/3.9.0/Python-3.9.0.tgz
+#RUN tar xf Python-3.9.0.tgz
+#WORKDIR /tmp/Python-3.9.0
+#RUN ./configure --enable-optimizations && make altinstall
+#WORKDIR /
+#RUN rm /tmp/Python-3.9.0.tgz
+#RUN rm -r /tmp/Python-3.9.0/
+#RUN python3.9 -m pip install --no-cache --upgrade pip
+#USER instructor
+#RUN python3.9 -m pip install --no-cache ipykernel
+#RUN python3.9 -m ipykernel install --user --name 'python3.9'
+#RUN python3.9 -m pip install --no-cache numpy scipy pandas matplotlib ucamcl
+#RUN python3 -m pip install --no-cache numpy scipy pandas matplotlib ucamcl
+#USER root
 
 
 ENV OCAML_JUPYTER_LOG debug

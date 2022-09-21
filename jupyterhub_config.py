@@ -6,7 +6,7 @@ import sys
 
 from dockerspawner import DockerSpawner
 
-from raven_auth.raven_auth import RavenAuthenticator
+#from raven_auth.raven_auth import RavenAuthenticator
 
 
 # Configuration file for JupyterHub
@@ -59,6 +59,7 @@ class VolumeCreatingSpawner(DockerSpawner):
         return False
 
     def start(self):
+        self.log.debug("hello, world")
         directory = "/local/data/jupyterhub_data/" + self.user.name
         if not os.path.exists(directory):
             os.makedirs(directory)
@@ -130,13 +131,13 @@ c.DockerSpawner.volumes = { '/local/data/jupyterhub_data/{username}': home_dir,
 # volume_driver is no longer a keyword argument to create_container()
 # c.DockerSpawner.extra_create_kwargs.update({ 'volume_driver': 'local' })
 # Remove containers once they are stopped
-c.DockerSpawner.remove_containers = True
+c.DockerSpawner.remove_containers = False
 # For debugging arguments passed to spawned containers
 c.DockerSpawner.debug = True
 
 c.DockerSpawner.mem_limit = '2G'
-c.DockerSpawner.http_timeout = 60
-c.DockerSpawner.start_timeout = 60
+c.DockerSpawner.http_timeout = 6000
+c.DockerSpawner.start_timeout = 6000
 
 # User containers will access hub by container name on the Docker network
 c.JupyterHub.hub_ip = '0.0.0.0'
@@ -156,14 +157,14 @@ c.JupyterHub.hub_connect_ip = 'jupyterhub'
 # c.GitHubOAuthenticator.oauth_callback_url = os.environ['OAUTH_CALLBACK_URL']
 
 # Authenticate users with Raven
-c.JupyterHub.authenticator_class = RavenAuthenticator
-c.RavenAuthenticator.description = "Computer Laboratory JupyterHub"
-c.RavenAuthenticator.long_description = "Welcome to the Computer Laboratory Jupyterhub server. This is a resource for students taking the courses taught by the University of Cambridge Computer Laboratory provided for specific courses and is not intended as a general purpose server."
-c.RavenAuthenticator.login_logo="/opt/conda/lib/python3.6/site-packages/raven_auth/files/origami-camel.png"
-c.RavenAuthenticator.ssl=True
+#c.JupyterHub.authenticator_class = RavenAuthenticator
+#c.RavenAuthenticator.description = "Computer Laboratory JupyterHub"
+#c.RavenAuthenticator.long_description = "Welcome to the Computer Laboratory Jupyterhub server. This is a resource for students taking the courses taught by the University of Cambridge Computer Laboratory provided for specific courses and is not intended as a general purpose server."
+#c.RavenAuthenticator.login_logo="/opt/conda/lib/python3.6/site-packages/raven_auth/files/origami-camel.png"
+#c.RavenAuthenticator.ssl=True
 
-#c.JupyterHub.authenticator_class = 'dummyauthenticator.DummyAuthenticator'
-#c.DummyAuthenticator.password = "password"
+c.JupyterHub.authenticator_class = 'dummyauthenticator.DummyAuthenticator'
+c.DummyAuthenticator.password = "password"
 
 #c.ConfigurableHTTPProxy.command = ['configurable-http-proxy', '--redirect-port', '80']
 c.ConfigurableHTTPProxy.should_start = False
