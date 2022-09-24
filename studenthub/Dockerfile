@@ -6,7 +6,7 @@ RUN DEBIAN_FRONTEND=noninteractive apt-get -y install build-essential curl git l
 RUN git config --global user.email nobody@nowhere.com
 RUN git config --global user.name Nobody
 
-RUN git clone -b 2.0 git://github.com/ocaml/opam /tmp/opam
+RUN git clone -b 2.0 https://github.com/ocaml/opam.git /tmp/opam
 RUN cd /tmp/opam && make cold && mkdir -p /usr/local/bin && cp /tmp/opam/opam /usr/local/bin/opam && chmod a+x /usr/local/bin/opam && rm -rf /tmp/opam
 RUN ln -fs /usr/share/zoneinfo/Europe/London /etc/localtime
 RUN echo 'Acquire::Retries "5";' > /etc/apt/apt.conf.d/mirror-retry 
@@ -27,7 +27,7 @@ RUN echo 'required-tools: []' >> ~/.opamrc
 RUN git config --global user.email nobody@nowhere.com
 RUN git config --global user.name Nobody
 
-RUN git clone git://github.com/ocaml/opam-repository /home/student/opam-repository
+RUN git clone https://github.com/ocaml/opam-repository.git /home/student/opam-repository
 RUN opam init -k git --disable-sandboxing -a /home/student/opam-repository --bare && opam switch create 4.10 ocaml-base-compiler.4.10.0 && opam switch 4.10
 RUN opam install -y depext
 
