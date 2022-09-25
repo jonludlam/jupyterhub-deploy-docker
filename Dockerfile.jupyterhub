@@ -11,7 +11,7 @@ RUN pip3 install --no-cache-dir \
         dockerspawner==12.* \
         jupyterhub-nativeauthenticator==1.* \
     jupyterhub-dummyauthenticator \
-        git+https://github.com/PyCav/jupyterhub-raven-auth.git \
+        git+https://github.com/jonludlam/jupyterhub-raven-auth.git@jupyterhub-1.4-compat \
         nbgrader \
     psycopg2-binary jinja2==3.0.3
 

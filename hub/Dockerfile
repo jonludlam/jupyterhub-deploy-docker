@@ -44,9 +44,10 @@ RUN curl https://sh.rustup.rs -sSf | bash -s -- -y
 RUN pip3 install --upgrade pip
 RUN apt-get install -y libffi-dev
 USER instructor
+RUN echo test
 RUN pip3 install --no-cache numpy jinja2==3.0.3
-RUN pip3 install --no-cache jupyterhub==$JUPYTERHUB_VERSION notebook jupyter_contrib_nbextensions jupyter_nbextensions_configurator RISE nbgrader==0.6.2 psycopg2 nbconvert
-RUN pip3 install git+https://github.com/jonludlam/nbgrader.git@ocaml-autograder-fixes2
+RUN pip3 install --no-cache jupyter_client==6.1.12 jupyterhub==$JUPYTERHUB_VERSION notebook jupyter_contrib_nbextensions jupyter_nbextensions_configurator RISE nbgrader==0.6.2 psycopg2 nbconvert
+RUN pip3 install git+https://github.com/jonludlam/nbgrader.git@ocaml-autograder-fixes2-v0.6.2
 RUN opam install -y merlin bos ocamlformat
 #ENTRYPOINT []
 RUN sh -c 'jupyter contrib nbextension install --user'
