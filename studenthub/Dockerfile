@@ -1,4 +1,4 @@
-FROM debian:9
+FROM debian:10
 
 RUN apt-get -y update
 RUN DEBIAN_FRONTEND=noninteractive apt-get -y upgrade
@@ -28,26 +28,33 @@ RUN git config --global user.email nobody@nowhere.com
 RUN git config --global user.name Nobody
 
 RUN git clone https://github.com/ocaml/opam-repository.git /home/student/opam-repository
-RUN opam init -k git --disable-sandboxing -a /home/student/opam-repository --bare && opam switch create 4.10 ocaml-base-compiler.4.10.0 && opam switch 4.10
+RUN opam init -k git --disable-sandboxing -a /home/student/opam-repository --bare && opam switch create 4.14 ocaml-base-compiler.4.14.0 && opam switch 4.14
 RUN opam install -y depext
 
-ENV OPAM_SWITCH_PREFIX='/home/student/.opam/4.10' \
-    CAML_LD_LIBRARY_PATH='/home/student/.opam/4.10/lib/stublibs:/home/student/.opam/4.10/lib/ocaml/stublibs:/home/student/.opam/4.10/lib/ocaml' \
-  OCAML_TOPLEVEL_PATH='/home/student/.opam/4.10/lib/toplevel' \
-  MANPATH=':/home/student/.opam/4.10/man' \
-  PATH='/home/student/.opam/4.10/bin:/home/student/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'
+ARG JUPYTERHUB_VERSION=1.5.0
+ENV OPAM_SWITCH_PREFIX='/home/student/.opam/4.14' \
+    CAML_LD_LIBRARY_PATH='/home/student/.opam/4.14/lib/stublibs:/home/student/.opam/4.14/lib/ocaml/stublibs:/home/student/.opam/4.14/lib/ocaml' \
+  OCAML_TOPLEVEL_PATH='/home/student/.opam/4.14/lib/toplevel' \
+  MANPATH=':/home/student/.opam/4.14/man' \
+  PATH='/home/student/.opam/4.14/bin:/home/student/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'
 
 USER root
 RUN apt-get install -y python3-pip vim debianutils libgmp-dev libzmq3-dev m4 perl pkg-config zlib1g-dev pandoc texlive-xetex graphviz imagemagick libpq-dev libffi-dev
+RUN curl https://sh.rustup.rs -sSf | bash -s -- -y
+RUN pip3 install --upgrade pip
+RUN apt-get install -y libffi-dev
 
 USER student
-RUN pip3 install --no-cache psycopg2==2.8.6 jsonschema==3.2.0 jupyter_client==6.1.7 jupyterhub==1.0.0 notebook==6.1.4 jupyter_contrib_nbextensions==0.5.1 jupyter_nbextensions_configurator==0.4.1 nbgrader==0.6.1 nbconvert==5.6.1 RISE==5.6.1 git+https://github.com/jonludlam/nbgrader.git@ocaml-autograder-fixes2
+RUN pip3 install --no-cache numpy jinja2==3.0.3
+RUN pip3 install --no-cache jupyter_client==6.1.12 jupyterhub==$JUPYTERHUB_VERSION notebook jupyter_contrib_nbextensions jupyter_nbextensions_configurator RISE nbgrader==0.6.2 psycopg2 nbconvert
+RUN pip3 install git+https://github.com/jonludlam/nbgrader.git@ocaml-autograder-fixes2-v0.6.2
 RUN opam install -y merlin bos ocamlformat
 RUN sh -c 'jupyter contrib nbextension install --user'
 RUN sh -c 'jupyter-nbextension install rise --py --user'
 RUN sh -c 'jupyter-nbextension enable rise --py --user'
 RUN sh -c 'jupyter nbextension install nbgrader --py --user'
-RUN opam pin add -y jupyter http://github.com/jonludlam/ocaml-jupyter.git#setsid
+#RUN opam pin add -y jupyter -k git https://github.com/jonludlam/ocaml-jupyter#setsid
+RUN opam install -y jupyter
 RUN git clone https://github.com/jonludlam/focs-support.git
 RUN cd focs-support && dune build && dune install
 RUN rm -rf focs-support
@@ -67,7 +74,7 @@ RUN .local/bin/jupyter kernelspec install --name ocaml-jupyter "$(opam config va
 
 # DJW additions (to support Python 3.9, for IA Scientific Computing)
 USER root
-RUN apt-get -y install wget checkinstall
+RUN apt-get -y install wget
 RUN apt-get -y install libreadline-gplv2-dev libncursesw5-dev libssl-dev \
     libsqlite3-dev tk-dev libgdbm-dev libc6-dev libbz2-dev libffi-dev lzma liblzma-dev
 WORKDIR /tmp

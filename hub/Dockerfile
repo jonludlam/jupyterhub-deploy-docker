@@ -54,7 +54,9 @@ RUN sh -c 'jupyter contrib nbextension install --user'
 RUN sh -c 'jupyter-nbextension install rise --py --user'
 RUN sh -c 'jupyter-nbextension enable rise --py --user'
 RUN sh -c 'jupyter nbextension install nbgrader --py --user'
-RUN opam pin add -y jupyter -k git https://github.com/jonludlam/ocaml-jupyter#setsid
+RUN echo 1
+RUN opam install -y jupyter
+#RUN opam pin add -y jupyter -k git https://github.com/jonludlam/ocaml-jupyter#setsid
 RUN git clone https://github.com/jonludlam/focs-support.git
 RUN cd focs-support && dune build && dune install
 RUN rm -rf focs-support
