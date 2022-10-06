@@ -9,7 +9,13 @@ userdel instructor
 
 # Home dir has been mounted by jupyterhub as a docker volume
 shopt -s dotglob
-for i in /home/instructor/*; do ln -sf $i /home/${NB_USER}; done
+for i in /home/instructor/*; do
+    if [[ "$i" = "/home/instructor/.ipython" ]]; then
+	echo "Skipping" $i
+    else
+	ln -sf $i /home/${NB_USER}
+    fi
+done
 shopt -u dotglob
 
 NB_GROUP=instructor

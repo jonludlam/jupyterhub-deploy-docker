@@ -1,4 +1,4 @@
-FROM debian:10
+FROM debian:11
 
 RUN apt-get -y update
 RUN DEBIAN_FRONTEND=noninteractive apt-get -y upgrade
@@ -45,9 +45,7 @@ RUN pip3 install --upgrade pip
 RUN apt-get install -y libffi-dev
 USER instructor
 RUN echo test
-RUN pip3 install --no-cache numpy jinja2==3.0.3
-RUN pip3 install --no-cache jupyter_client==6.1.12 jupyterhub==$JUPYTERHUB_VERSION notebook jupyter_contrib_nbextensions jupyter_nbextensions_configurator RISE nbgrader==0.6.2 psycopg2 nbconvert
-RUN pip3 install git+https://github.com/jonludlam/nbgrader.git@ocaml-autograder-fixes2-v0.6.2
+RUN pip3 install --no-cache numpy jinja2==3.0.3 jupyter_client==6.1.12 jupyterhub==$JUPYTERHUB_VERSION notebook jupyter_contrib_nbextensions jupyter_nbextensions_configurator RISE psycopg2 nbconvert git+https://github.com/jonludlam/nbgrader.git@ocaml-autograder-fixes5
 RUN opam install -y merlin bos ocamlformat
 #ENTRYPOINT []
 RUN sh -c 'jupyter contrib nbextension install --user'
@@ -77,7 +75,7 @@ RUN .local/bin/jupyter kernelspec install --name ocaml-jupyter "$(opam config va
 # DJW additions (to support Python 3.9, for IA Scientific Computing)
 USER root
 RUN apt-get -y install wget
-RUN apt-get -y install libreadline-gplv2-dev libncursesw5-dev libssl-dev \
+RUN apt-get -y install libreadline-dev libncursesw5-dev libssl-dev \
     libsqlite3-dev tk-dev libgdbm-dev libc6-dev libbz2-dev libffi-dev lzma liblzma-dev
 WORKDIR /tmp
 RUN wget --quiet https://www.python.org/ftp/python/3.9.0/Python-3.9.0.tgz

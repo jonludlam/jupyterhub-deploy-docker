@@ -159,11 +159,11 @@ c.JupyterHub.hub_connect_ip = 'jupyterhub'
 c.JupyterHub.authenticator_class = RavenAuthenticator
 c.RavenAuthenticator.description = "Computer Laboratory JupyterHub"
 c.RavenAuthenticator.long_description = "Welcome to the Computer Laboratory Jupyterhub server. This is a resource for students taking the courses taught by the University of Cambridge Computer Laboratory provided for specific courses and is not intended as a general purpose server."
-c.RavenAuthenticator.login_logo="/opt/conda/lib/python3.6/site-packages/raven_auth/files/origami-camel.png"
+c.RavenAuthenticator.login_logo="/usr/local/lib/python3.8/dist-packages/raven_auth/files/origami-camel.png"
 c.RavenAuthenticator.ssl=True
 
 #c.JupyterHub.authenticator_class = 'dummyauthenticator.DummyAuthenticator'
-#c.DummyAuthenticator.password = "password"
+#c.DummyAuthenticator.password = ""
 
 #c.ConfigurableHTTPProxy.command = ['configurable-http-proxy', '--redirect-port', '80']
 c.ConfigurableHTTPProxy.should_start = False
@@ -185,12 +185,14 @@ c.JupyterHub.db_url = 'postgresql://postgres:{password}@{host}/{db}'.format(
 
 # Whitlelist users and admins
 c.Authenticator.admin_users = admin = set()
-c.Authenticator.whitelist = whitelist = set()
+#c.Authenticator.whitelist = whitelist = set()
 c.JupyterHub.admin_access = True
 
-for instructor in instructors:
-    admin.add(instructor['id'])
-    whitelist.add(instructor['id'])
+#for instructor in instructors:
+#    admin.add(instructor['id'])
+#    whitelist.add(instructor['id'])
+
+#whitelist.add("student")
 
 #for student in students:
 #    whitelist.add(student['id'])

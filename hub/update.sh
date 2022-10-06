@@ -7,6 +7,7 @@ echo Updating FoCS content
 cd /home/`whoami`
 eval `opam env`
 
+chmod -R 755 focs-notebooks
 rm -rf focs-notebooks
 git clone https://github.com/ocamllabs/focs-notebooks.git
 chmod -R 444 focs-notebooks/*
