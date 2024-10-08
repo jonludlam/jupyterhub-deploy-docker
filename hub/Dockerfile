@@ -1,4 +1,4 @@
-FROM debian:11
+FROM debian@sha256:9d23db14fbdc095689c423af56b9525538de139a1bbe950b4f0467698fb874d2
 
 RUN apt-get -y update
 RUN DEBIAN_FRONTEND=noninteractive apt-get -y upgrade
@@ -28,10 +28,10 @@ RUN git config --global user.email nobody@nowhere.com
 RUN git config --global user.name Nobody
 
 RUN git clone https://github.com/ocaml/opam-repository.git /home/instructor/opam-repository
-RUN opam init -k git --disable-sandboxing -a /home/instructor/opam-repository --bare && opam switch create 4.14 ocaml-base-compiler.4.14.0 && opam switch 4.14
+RUN opam init -k git --disable-sandboxing -a /home/instructor/opam-repository --bare && opam switch create 4.14 ocaml-base-compiler.4.14.1 && opam switch 4.14
 RUN opam install -y depext
 
-ARG JUPYTERHUB_VERSION=1.5.0
+ARG JUPYTERHUB_VERSION=1.5.1
 ENV OPAM_SWITCH_PREFIX='/home/instructor/.opam/4.14' \
     CAML_LD_LIBRARY_PATH='/home/instructor/.opam/4.14/lib/stublibs:/home/instructor/.opam/4.14/lib/ocaml/stublibs:/home/instructor/.opam/4.14/lib/ocaml' \
   OCAML_TOPLEVEL_PATH='/home/instructor/.opam/4.14/lib/toplevel' \
@@ -92,7 +92,6 @@ RUN python3.9 -m ipykernel install --user --name 'python3.9'
 RUN python3.9 -m pip install --no-cache numpy scipy pandas matplotlib ucamcl
 RUN python3 -m pip install --no-cache numpy scipy pandas matplotlib ucamcl
 USER root
-
 
 ENV OCAML_JUPYTER_LOG debug
 ENTRYPOINT []

@@ -4,5 +4,5 @@ echo @@@@@@
 env
 
 ./.local/bin/update.sh
-exec ./.local/bin/jupyter notebook --ip 0.0.0.0
+exec ./.local/bin/jupyter notebook --ip 0.0.0.0 --NotebookApp.show_banner=False
 

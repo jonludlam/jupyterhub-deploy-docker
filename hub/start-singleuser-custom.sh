@@ -45,4 +45,4 @@ python3 -c 'import sys; print(sys.path)'
 
 export HOME=/home/$NB_USER
 
-exec su -m $NB_USER -c "env PATH=$PATH /home/$NB_USER/.local/bin/jupyterhub-singleuser $NOTEBOOK_ARGS $*"
+exec su -m $NB_USER -c "env PATH=$PATH /home/$NB_USER/.local/bin/jupyterhub-singleuser $NOTEBOOK_ARGS --NotebookApp.show_banner=False $*"

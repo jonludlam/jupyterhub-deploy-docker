@@ -1,4 +1,4 @@
-FROM debian:11
+FROM debian@sha256:9d23db14fbdc095689c423af56b9525538de139a1bbe950b4f0467698fb874d2
 
 RUN apt-get -y update
 RUN DEBIAN_FRONTEND=noninteractive apt-get -y upgrade
@@ -28,10 +28,10 @@ RUN git config --global user.email nobody@nowhere.com
 RUN git config --global user.name Nobody
 
 RUN git clone https://github.com/ocaml/opam-repository.git /home/student/opam-repository
-RUN opam init -k git --disable-sandboxing -a /home/student/opam-repository --bare && opam switch create 4.14 ocaml-base-compiler.4.14.0 && opam switch 4.14
+RUN opam init -k git --disable-sandboxing -a /home/student/opam-repository --bare && opam switch create 4.14 ocaml-base-compiler.4.14.1 && opam switch 4.14
 RUN opam install -y depext
 
-ARG JUPYTERHUB_VERSION=1.5.0
+ARG JUPYTERHUB_VERSION=1.5.1
 ENV OPAM_SWITCH_PREFIX='/home/student/.opam/4.14' \
     CAML_LD_LIBRARY_PATH='/home/student/.opam/4.14/lib/stublibs:/home/student/.opam/4.14/lib/ocaml/stublibs:/home/student/.opam/4.14/lib/ocaml' \
   OCAML_TOPLEVEL_PATH='/home/student/.opam/4.14/lib/toplevel' \

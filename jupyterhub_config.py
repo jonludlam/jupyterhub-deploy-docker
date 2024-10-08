@@ -54,6 +54,7 @@ class VolumeCreatingSpawner(DockerSpawner):
 
     def is_instructor(self):
         for instructor in instructors:
+            #self.log.debug("Checking instructor " + instructor['id'])
             if instructor['id'] == self.user.name:
                 return True
         return False
