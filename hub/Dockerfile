@@ -1,4 +1,4 @@
-FROM debian@sha256:9d23db14fbdc095689c423af56b9525538de139a1bbe950b4f0467698fb874d2
+FROM debian@sha256:27586f4609433f2f49a9157405b473c62c3cb28a581c413393975b4e8496d0ab
 
 RUN apt-get -y update
 RUN DEBIAN_FRONTEND=noninteractive apt-get -y upgrade
@@ -6,7 +6,7 @@ RUN DEBIAN_FRONTEND=noninteractive apt-get -y install build-essential curl git l
 RUN git config --global user.email nobody@nowhere.com
 RUN git config --global user.name Nobody
 
-RUN git clone -b 2.0 https://github.com/ocaml/opam /tmp/opam
+RUN git clone -b 2.2 https://github.com/ocaml/opam /tmp/opam
 RUN cd /tmp/opam && make cold && mkdir -p /usr/local/bin && cp /tmp/opam/opam /usr/local/bin/opam && chmod a+x /usr/local/bin/opam && rm -rf /tmp/opam
 RUN ln -fs /usr/share/zoneinfo/Europe/London /etc/localtime
 RUN echo 'Acquire::Retries "5";' > /etc/apt/apt.conf.d/mirror-retry 
@@ -29,7 +29,6 @@ RUN git config --global user.name Nobody
 
 RUN git clone https://github.com/ocaml/opam-repository.git /home/instructor/opam-repository
 RUN opam init -k git --disable-sandboxing -a /home/instructor/opam-repository --bare && opam switch create 4.14 ocaml-base-compiler.4.14.1 && opam switch 4.14
-RUN opam install -y depext
 
 ARG JUPYTERHUB_VERSION=1.5.1
 ENV OPAM_SWITCH_PREFIX='/home/instructor/.opam/4.14' \
@@ -41,6 +40,7 @@ ENV OPAM_SWITCH_PREFIX='/home/instructor/.opam/4.14' \
 USER root
 RUN apt-get install -y python3-pip vim debianutils libgmp-dev libzmq3-dev m4 perl pkg-config zlib1g-dev pandoc texlive-xetex graphviz imagemagick libpq-dev
 RUN curl https://sh.rustup.rs -sSf | bash -s -- -y
+RUN sudo rm /usr/lib/python3.11/EXTERNALLY-MANAGED
 RUN pip3 install --upgrade pip
 RUN apt-get install -y libffi-dev
 USER instructor
@@ -64,8 +64,8 @@ COPY update.sh .local/bin/update.sh
 COPY start-custom.sh /usr/local/bin/
 COPY start-singleuser-custom.sh .local/bin/
 COPY start-single.sh .local/bin/start-single.sh
-COPY ./students.csv /tmp/
 
+COPY ./students.csv /tmp/
 USER root
 COPY ./nbgrader_config.py /etc/jupyter/ 
 RUN cd .jupyter && tar xvf custom.tar.gz
