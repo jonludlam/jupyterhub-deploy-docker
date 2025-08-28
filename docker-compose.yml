@@ -27,7 +27,7 @@ services:
       - "443:8000"
       - "80:8010"
     command:
-      - configurable-http-proxy
+#      - configurable-http-proxy
       - '--default-target'
       - 'http://jupyterhub:8080/'
       - '--error-target'
@@ -73,7 +73,7 @@ services:
       - "/var/run/docker.sock:/var/run/docker.sock:rw"
       # Bind Docker volume on host for JupyterHub database and cookie secrets
       - "data:${DATA_VOLUME_CONTAINER}"
-      - "/local/data/jupyterhub_data:/local/data/jupyterhub_data/"
+      - "${JUPYTERHUB_DATA_DIR}:${JUPYTERHUB_DATA_DIR}/"
     links:
       - hub-db
       - nbgrader-db
@@ -89,6 +89,8 @@ services:
       POSTGRES_HOST: hub-db
       NBG_POSTGRES_DB: ${NBG_POSTGRES_DB}
       NBG_POSTGRES_HOST: nbgrader-db
+      # JupyterHub data directory
+      JUPYTERHUB_DATA_DIR: ${JUPYTERHUB_DATA_DIR}
     env_file:
       - nbgrader.env
       - secrets/postgres.env

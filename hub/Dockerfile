@@ -1,4 +1,4 @@
-FROM debian@sha256:27586f4609433f2f49a9157405b473c62c3cb28a581c413393975b4e8496d0ab
+FROM debian:12@sha256:731dd1380d6a8d170a695dbeb17fe0eade0e1c29f654cf0a3a07f372191c3f4b
 
 RUN apt-get -y update
 RUN DEBIAN_FRONTEND=noninteractive apt-get -y upgrade
@@ -6,7 +6,7 @@ RUN DEBIAN_FRONTEND=noninteractive apt-get -y install build-essential curl git l
 RUN git config --global user.email nobody@nowhere.com
 RUN git config --global user.name Nobody
 
-RUN git clone -b 2.2 https://github.com/ocaml/opam /tmp/opam
+RUN git clone -b 2.4 https://github.com/ocaml/opam /tmp/opam
 RUN cd /tmp/opam && make cold && mkdir -p /usr/local/bin && cp /tmp/opam/opam /usr/local/bin/opam && chmod a+x /usr/local/bin/opam && rm -rf /tmp/opam
 RUN ln -fs /usr/share/zoneinfo/Europe/London /etc/localtime
 RUN echo 'Acquire::Retries "5";' > /etc/apt/apt.conf.d/mirror-retry 
@@ -30,7 +30,7 @@ RUN git config --global user.name Nobody
 RUN git clone https://github.com/ocaml/opam-repository.git /home/instructor/opam-repository
 RUN opam init -k git --disable-sandboxing -a /home/instructor/opam-repository --bare && opam switch create 4.14 ocaml-base-compiler.4.14.1 && opam switch 4.14
 
-ARG JUPYTERHUB_VERSION=1.5.1
+ARG JUPYTERHUB_VERSION=4.0.2
 ENV OPAM_SWITCH_PREFIX='/home/instructor/.opam/4.14' \
     CAML_LD_LIBRARY_PATH='/home/instructor/.opam/4.14/lib/stublibs:/home/instructor/.opam/4.14/lib/ocaml/stublibs:/home/instructor/.opam/4.14/lib/ocaml' \
   OCAML_TOPLEVEL_PATH='/home/instructor/.opam/4.14/lib/toplevel' \
@@ -45,7 +45,7 @@ RUN pip3 install --upgrade pip
 RUN apt-get install -y libffi-dev
 USER instructor
 RUN echo test
-RUN pip3 install --no-cache numpy jinja2==3.0.3 jupyter_client==6.1.12 jupyterhub==$JUPYTERHUB_VERSION notebook jupyter_contrib_nbextensions jupyter_nbextensions_configurator RISE psycopg2 nbconvert git+https://github.com/jonludlam/nbgrader.git@ocaml-autograder-fixes5
+RUN pip3 install --no-cache numpy jinja2==3.0.3 jupyter_client==6.1.12 jupyterhub==$JUPYTERHUB_VERSION notebook jupyter_contrib_nbextensions jupyter_nbextensions_configurator RISE psycopg2 nbconvert nbgrader
 RUN opam install -y merlin bos ocamlformat
 #ENTRYPOINT []
 RUN sh -c 'jupyter contrib nbextension install --user'

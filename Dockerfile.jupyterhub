@@ -20,11 +20,11 @@ ENV SSL_CERT /srv/jupyterhub/secrets/jupyterhub.crt
 ENV SSL_KEY /srv/jupyterhub/secrets/jupyterhub.key
 COPY ./secrets/*.crt $SSL_CERT
 COPY ./secrets/*.key $SSL_KEY
-#/usr/local/lib/python3.8/dist-packages/raven_auth/files
+#/usr/local/lib/python3.10/dist-packages/raven_auth/files
 
-RUN mkdir /usr/local/lib/python3.8/dist-packages/raven_auth/files
-COPY ./raven/* /usr/local/lib/python3.8/dist-packages/raven_auth/files/
-COPY origami-camel.png /usr/local/lib/python3.8/dist-packages/raven_auth/files/
+RUN mkdir /usr/local/lib/python3.10/dist-packages/raven_auth/files
+COPY ./raven/* /usr/local/lib/python3.10/dist-packages/raven_auth/files/
+COPY origami-camel.png /usr/local/lib/python3.10/dist-packages/raven_auth/files/
 RUN chmod 700 /srv/jupyterhub/secrets && \
     chmod 600 /srv/jupyterhub/secrets/*
 
